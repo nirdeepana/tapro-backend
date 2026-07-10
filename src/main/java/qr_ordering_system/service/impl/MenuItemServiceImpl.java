@@ -159,7 +159,10 @@ public class MenuItemServiceImpl implements MenuItemService {
         menuItem.setFeatured(featured);
         menuItem.setFeaturedLabel(resolveFeaturedLabel(featured, dto.getFeaturedLabel()));
         menuItem.setPreparationTime(dto.getPreparationTime());
-        menuItem.setImageUrl(dto.getImageUrl());
+        // Only overwrite the existing image when the DTO explicitly provides a non-blank value.
+        if (dto.getImageUrl() != null && !dto.getImageUrl().isBlank()) {
+            menuItem.setImageUrl(dto.getImageUrl());
+        }
         menuItem.setIngredients(dto.getIngredients() != null ? dto.getIngredients().stream().map(String::trim).filter(value -> !value.isEmpty()).toList() : List.of());
         menuItem.setAllergens(dto.getAllergens() != null ? dto.getAllergens().stream().map(String::trim).filter(value -> !value.isEmpty()).toList() : List.of());
         menuItem.setRestaurant(restaurant);
